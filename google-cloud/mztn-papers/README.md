@@ -41,8 +41,9 @@ flowchart LR
   The Cloud Run service is owned by Cloud Deploy, not by Terraform.
 - **Anonymous mode** (`deploy/service.yaml`, `PAPERS_ANONYMOUS=true`): there
   is no sign-in. A browser without a valid session cookie becomes a new
-  anonymous user. The `main` workspace has no `[authz]`, so every user may
-  use it.
+  anonymous user. The `main` workspace's policy (`deploy/config/workspaces/main.rego`)
+  lets every user in and forbids anonymous users to write HTML (HTML papers,
+  html and svg blocks); reading, the body and comments stay open.
 - **Daily reset** (`scheduler.tf`): Cloud Scheduler runs the Cloud Run job
   `papers-reset` every day at 04:17 JST. The job runs
   `papers firestore reset --force-dangerous-apply --demo`, which deletes
